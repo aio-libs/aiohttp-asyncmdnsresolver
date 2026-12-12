@@ -6,7 +6,7 @@ import asyncio
 import socket
 import sys
 from ipaddress import IPv4Address, IPv6Address
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Self
 
 from aiohttp.resolver import AsyncResolver, ResolveResult
 from zeroconf import (
@@ -21,10 +21,6 @@ if TYPE_CHECKING:
     from types import TracebackType
 
 DEFAULT_TIMEOUT = 5.0
-
-# Emulates ``typing.Self`` (Python 3.11+) so the context manager helpers keep
-# their precise subclass return type while still supporting Python 3.10.
-_ResolverT = TypeVar("_ResolverT", bound="_AsyncMDNSResolverBase")
 
 ResolverType = AddressResolver | AddressResolverIPv4 | AddressResolverIPv6
 
@@ -122,7 +118,7 @@ class _AsyncMDNSResolverBase(AsyncResolver):
         await super().close()
         self._aiozc = None  # type: ignore[assignment] # break ref cycles early
 
-    async def __aenter__(self: _ResolverT) -> _ResolverT:
+    async def __aenter__(self) -> Self:
         """Return the resolver for use as an async context manager."""
         return self
 
@@ -242,8 +238,6 @@ class AsyncDualMDNSResolver(_AsyncMDNSResolverBase):
                 # the finally and override the outcome of resolve().
                 await asyncio.gather(*pending, return_exceptions=True)
                 if (
-                    sys.version_info >= (3, 11)
-                    and (current_task := asyncio.current_task())
-                    and current_task.cancelling()
-                ):
+                    current_task := asyncio.current_task()
+                ) and current_task.cancelling():
                     raise asyncio.CancelledError

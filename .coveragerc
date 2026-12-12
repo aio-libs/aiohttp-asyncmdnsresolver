@@ -22,6 +22,9 @@ show_missing = true
 
 [run]
 branch = true
+# The default sys.monitoring core on Python 3.14+ can't record the
+# per-test contexts that `--cov-context=test` asks for.
+core = ctrace
 cover_pylib = false
 # https://coverage.rtfd.io/en/latest/contexts.html#dynamic-contexts
 # dynamic_context = test_function  # conflicts with `pytest-cov` if set here
