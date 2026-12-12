@@ -1,0 +1,1 @@
+Coverage now uses the C tracer on Python 3.14 and newer, so the per-test contexts recorded with ``--cov-context=test`` no longer turn every test into an error -- by :user:`rodrigobnogueira`.

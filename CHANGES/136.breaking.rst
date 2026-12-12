@@ -1,0 +1,1 @@
+Dropped Python 3.10 support and added Python 3.15; the minimum supported Python version is now 3.11 -- by :user:`rodrigobnogueira`.
