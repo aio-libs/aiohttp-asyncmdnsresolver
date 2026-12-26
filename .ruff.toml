@@ -1,0 +1,7 @@
+target-version = "py310"
+
+[lint]
+select = [
+  "I",  # isort formatting.
+  "UP",  # pyupgrade.
+]

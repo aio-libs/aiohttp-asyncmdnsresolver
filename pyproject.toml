@@ -44,12 +44,3 @@ aiohttp_asyncmdnsresolver = ["py.typed"]
 
 [tool.setuptools.dynamic]
 version = {attr = "aiohttp_asyncmdnsresolver.__version__"}
-
-[tool.ruff]
-target-version = "py310"
-
-[tool.ruff.lint]
-select = [
-    "I",  # isort formatting.
-    "UP",  # pyupgrade.
-]
