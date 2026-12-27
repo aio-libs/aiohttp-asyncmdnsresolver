@@ -1,0 +1,3 @@
+Coverage was set to use the ``ctrace`` core unless ``COVERAGE_CORE`` says
+otherwise, because the default one on Python 3.14 and newer cannot record which
+test covered each line -- by :user:`rodrigobnogueira`.
